@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test the setup: follow the steps and tell us what happens</title>
+<style>
+  :root { --ink:#1b2430; --soft:#5b6675; --line:#d9dee5; --bg:#f6f7f9; --accent:#1f5fbf; --ok:#17794a; --warn:#fff6dd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:18px; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 80px; }
+  h1 { font-size: 1.6rem; margin: 8px 0 6px; }
+  h2 { font-size: 1.25rem; margin: 0 0 10px; }
+  p { margin: 8px 0; }
+  .lead { color: var(--soft); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin:16px 0; }
+  .note { background: var(--warn); border:1px solid #ecd9a0; border-radius:12px; padding:14px 16px; margin:16px 0; }
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); }
+  .btn { display:inline-block; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:12px 18px; font-size:1rem; text-decoration:none; cursor:pointer; }
+  .btn.small { padding:8px 12px; font-size:.9rem; }
+  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  .promptbox { display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; background:#eef3fb; border:1px solid #c9d8f0; border-radius:10px; padding:12px; }
+  .promptbox code { flex:1 1 260px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.95rem; word-break: break-word; }
+  label { display:block; font-weight:600; margin-top:12px; }
+  input[type=text], textarea, select { width:100%; font: inherit; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { min-height: 90px; }
+  .row { display:grid; grid-template-columns: 1fr 140px; gap:10px; align-items:end; }
+  .row label { margin-top:0; }
+  .tick { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
+  .tick input { width:22px; height:22px; margin-top:4px; flex:none; }
+  .hint { font-size:.9rem; color:var(--soft); }
+  #report { white-space: pre-wrap; background:#0f1722; color:#e8eef7; border-radius:10px; padding:14px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.9rem; min-height:80px; }
+  @media (max-width:520px){ .row { grid-template-columns: 1fr; } body { font-size:17px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Test the setup</h1>
+  <p class="lead">You help us check that the steps are clear. You are testing the steps, not yourself. If a step is confusing, that is exactly what we need to know.</p>
+
+  <div class="note">
+    <strong>The goal:</strong> go from your GitHub account to a live web page, using only the written steps. It should take about 30 minutes. Please do not ask anyone for help while you do it. If you get stuck, write down where, then carry on if you can.
+  </div>
+
+  <div class="card">
+    <h2>Before you start</h2>
+    <ul>
+      <li>The GitHub account and the invitation email we gave you.</li>
+      <li>Your device, charged. On an iPad, use a keyboard that is connected.</li>
+      <li>The Chrome browser. If you use Safari, tell us.</li>
+      <li>A clock or a phone timer to write down the time.</li>
+    </ul>
+    <label for="device">Which device are you using?</label>
+    <select id="device">
+      <option value="">Choose</option>
+      <option>iPad with a keyboard</option>
+      <option>iPad without a keyboard</option>
+      <option>Windows laptop</option>
+      <option>Mac laptop</option>
+      <option>Other</option>
+    </select>
+    <label for="browser">Which browser?</label>
+    <input type="text" id="browser" placeholder="Chrome, Safari, Edge...">
+    <label for="who">Your first name</label>
+    <input type="text" id="who" placeholder="First name only">
+  </div>
+
+  <div class="card">
+    <h2>The steps</h2>
+    <ol>
+      <li><strong>Write down the time you start.</strong> Use the box in "Your notes" below.</li>
+      <li><strong>Open the guide</strong> and do <strong>Part 1, steps 1 to 8</strong>. <br><a class="btn" href="guide.html" target="_blank" rel="noopener">Open the guide</a></li>
+      <li>In step 5, when the guide says to copy the first prompt, use this one:
+        <div class="promptbox" style="margin-top:8px">
+          <code id="prompt">Read the files in the brief folder and build a one page landing page from them. Use the picture. Then give me the link to my live page.</code>
+          <button class="btn small" type="button" id="copy">Copy</button>
+        </div>
+      </li>
+      <li>Skip step 6 (adding a picture) unless it is easy for you.</li>
+      <li>When your page is open in a new tab, <strong>write down the time</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Optional: come back later</h2>
+    <p>This checks what happens when someone returns after a break.</p>
+    <ol>
+      <li>Close the tab with your project. Wait 10 minutes.</li>
+      <li>Open <a href="https://github.com/codespaces" target="_blank" rel="noopener">github.com/codespaces</a> and click your project.</li>
+      <li>Write down: did Claude open by itself, and did it remember what you did?</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Your notes</h2>
+    <p class="hint">Type the time as you reach each point. Write what you can. A blank is fine.</p>
+    <div class="row"><div><label for="t0">1. You started</label></div><input type="text" id="t0" placeholder="time"></div>
+    <div class="row"><div><label for="t1">2. You accepted the invitation</label></div><input type="text" id="t1" placeholder="time"></div>
+    <div class="row"><div><label for="t2">3. The list of files appeared (the computer was ready)</label></div><input type="text" id="t2" placeholder="time"></div>
+    <div class="row"><div><label for="t3">4. You saw Claude's box with the arrow &gt;</label></div><input type="text" id="t3" placeholder="time"></div>
+    <div class="row"><div><label for="t4">5. You pasted the prompt and pressed Enter</label></div><input type="text" id="t4" placeholder="time"></div>
+    <div class="row"><div><label for="t5">6. Your page was open in a new tab</label></div><input type="text" id="t5" placeholder="time"></div>
+
+    <label>Did it work?</label>
+    <div class="tick"><input type="checkbox" id="ok1"><span>I saw my page online.</span></div>
+    <div class="tick"><input type="checkbox" id="ok2"><span>I did it without asking anyone for help.</span></div>
+
+    <label for="stuck">Where did you get stuck, or what was confusing? Say the step number and what you saw.</label>
+    <textarea id="stuck" placeholder="Example: Step 2. I could not find the green Code button."></textarea>
+
+    <label for="words">Any word or sentence you did not understand?</label>
+    <textarea id="words"></textarea>
+
+    <label for="back">Optional "come back later" test: what happened?</label>
+    <textarea id="back"></textarea>
+
+    <p style="margin-top:14px"><button class="btn" type="button" id="make">Make my report</button></p>
+    <p class="hint">Your report appears below. Copy it and send it in a message to the person who gave you this page.</p>
+    <div id="report" aria-live="polite">Your report will appear here.</div>
+    <p><button class="btn ghost small" type="button" id="copyreport">Copy my report</button></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  function val(id) { var e = document.getElementById(id); return e ? (e.type === 'checkbox' ? (e.checked ? 'yes' : 'no') : e.value.trim()) : ''; }
+  function copyText(text, button, done) {
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(fallback); } else { fallback(); }
+    var old = button.textContent; button.textContent = done; setTimeout(function () { button.textContent = old; }, 1800);
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    copyText(document.getElementById('prompt').textContent.trim(), this, 'Copied');
+  });
+  function build() {
+    var lines = [
+      'Setup test report',
+      'Name: ' + val('who'),
+      'Device: ' + val('device'),
+      'Browser: ' + val('browser'),
+      '',
+      'Times:',
+      '1. Started: ' + val('t0'),
+      '2. Accepted the invitation: ' + val('t1'),
+      '3. Files list appeared: ' + val('t2'),
+      '4. Claude box with > : ' + val('t3'),
+      '5. Pasted the prompt: ' + val('t4'),
+      '6. Page open: ' + val('t5'),
+      '',
+      'I saw my page online: ' + val('ok1'),
+      'No help needed: ' + val('ok2'),
+      '',
+      'Stuck or confusing: ' + val('stuck'),
+      'Words not understood: ' + val('words'),
+      'Come back later: ' + val('back')
+    ];
+    return lines.join('\n');
+  }
+  document.getElementById('make').addEventListener('click', function () { document.getElementById('report').textContent = build(); });
+  document.getElementById('copyreport').addEventListener('click', function () {
+    var text = build(); document.getElementById('report').textContent = text; copyText(text, this, 'Copied');
+  });
+})();
+</script>
+</body>
+</html>

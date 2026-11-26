@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your project guide: everything in one place</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5a6572; --line:#dde3ea; --bg:#f6f8fb; --card:#ffffff; --brand:#1f5eff; --ok:#17803d; --warn:#8a5200; --warnbg:#fff3dc; --bad:#b42318; --badbg:#fdecea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8edf3; --muted:#a3afbd; --line:#2c3541; --bg:#10151b; --card:#171e26; --brand:#7aa5ff; --ok:#4cc27a; --warn:#f0b35a; --warnbg:#2a2215; --bad:#ff8a80; --badbg:#2b1715; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:780px; margin:0 auto; padding:24px 16px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:8px 0; }
+  h2.part { font-size:1.5rem; margin:40px 0 12px; padding-top:8px; border-top:2px solid var(--line); }
+  a { color:var(--brand); }
+  .lead { color:var(--muted); margin:0 0 20px; }
+  nav.toc { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:0 0 24px; }
+  nav.toc b { display:block; margin-bottom:6px; }
+  nav.toc ol { margin:0; padding-left:22px; }
+  nav.toc li { margin:4px 0; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 14px; margin:0 0 16px; }
+  .step h3 { display:flex; gap:12px; align-items:center; font-size:1.25rem; margin:0 0 10px; }
+  .num { flex:none; width:36px; height:36px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; }
+  @media (prefers-color-scheme: dark) { .num { color:#10151b; } }
+  .step p, .step ul, .step ol { margin:8px 0; }
+  .step li { margin:6px 0; }
+  .btn { display:inline-block; padding:1px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font-weight:600; }
+  .go { background:var(--ok); color:#fff; border-color:var(--ok); }
+  @media (prefers-color-scheme: dark) { .go { color:#10151b; } }
+  .prompt { display:block; font-family:ui-monospace,Menlo,Consolas,monospace; background:var(--bg); border:1px dashed var(--line); border-radius:10px; padding:10px 12px; margin:10px 0; word-break:break-word; }
+  .tip, .stop { border-radius:10px; padding:10px 12px; margin:10px 0; font-size:.95rem; }
+  .tip { background:var(--warnbg); color:var(--warn); }
+  .stop { background:var(--badbg); color:var(--bad); }
+  .done { border-color:var(--ok); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.97rem; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--bg); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:10px 0; padding:2px 16px; }
+  summary { cursor:pointer; font-weight:600; padding:12px 0; }
+  details[open] summary { border-bottom:1px solid var(--line); margin-bottom:8px; }
+  details p, details ol, details ul { margin:8px 0; }
+  dl { margin:0; } dt { font-weight:700; margin-top:14px; } dd { margin:2px 0 0; color:var(--muted); }
+  .links li { margin:8px 0; }
+  nav.toc a, .links a, details a, .step a { display:inline-block; padding:9px 0; }
+  footer { color:var(--muted); font-size:.95rem; margin-top:32px; }
+  @media print { body { background:#fff; color:#000; } .step, details { break-inside:avoid; } details > * { display:block; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your project guide</h1>
+  <p class="lead"><b>New here?</b> Start at the <a href="start.html">start page</a>. It takes you from making a GitHub account to opening your project. This page is the full guide you can come back to.</p>
+  <p class="lead">Everything you need is on this page. Start at Part 1 and go step by step. If something looks strange, go to Part 3. You can always come back here.</p>
+
+  <nav class="toc" aria-label="Contents">
+    <b>On this page</b>
+    <ol>
+      <li><a href="#start">Start your project (8 steps)</a></li>
+      <li><a href="#see">Boxes and messages you will see</a></li>
+      <li><a href="#problems">Something went wrong? Find your problem</a></li>
+      <li><a href="#daily">Come back later, change your page, add things</a></li>
+      <li><a href="#words">Words explained</a></li>
+      <li><a href="#links">Links</a></li>
+      <li><a href="#help">Ask for help</a></li>
+    </ol>
+  </nav>
+
+  <section class="step">
+    <h3><span class="num">0</span>Before you start</h3>
+    <p>You need a free GitHub account. If you do not have one, make one now at <a href="https://github.com/signup">github.com/signup</a>. Use an email you can open, because GitHub sends you a code.</p>
+    <p>You also need a laptop or desktop computer with the Chrome browser, and the internet.</p>
+    <p>Four words you will see:</p>
+    <ul>
+      <li><b>Codespace</b>: a computer inside your browser.</li>
+      <li><b>Terminal</b>: the area at the bottom where you type.</li>
+      <li><b>Claude</b>: the helper that builds your project.</li>
+      <li><b>Prompt</b>: the words you give to Claude.</li>
+    </ul>
+  </section>
+
+  <h2 class="part" id="start">Part 1. Start your project</h2>
+
+  <section class="step">
+    <h3><span class="num">1</span>Say yes to the invitation</h3>
+    <p>You get an invitation to your own project folder on GitHub. The link comes in your email or on your hackathon page.</p>
+    <ol>
+      <li>Open the link. Sign in to GitHub if it asks.</li>
+      <li>Click the green <span class="btn go">Accept invitation</span> button.</li>
+    </ol>
+    <div class="tip">The invitation stops working after 7 days. If it says "This invitation has expired", ask the Assistant (Part 7) how to get a new link.</div>
+  </section>
+
+  <section class="step">
+    <h3><span class="num">2</span>Open your computer in the browser</h3>
+    <ol>
+      <li>On your project page, click the green <span class="btn go">Code</span> button.</li>
+      <li>Click the <span class="btn">Codespaces</span> tab.</li>
+      <li>Click <span class="btn go">Create codespace on main</span>.</li>
+    </ol>
+    <p>Now wait. The first time can take 2 to 10 minutes. Do not close the page. Do not press refresh.</p>
+    <div class="tip">You know it is ready when you see a list of files on the left side of the screen.</div>
+  </section>
+
+  <section class="step">
+    <h3><span class="num">3</span>Say yes to the safety question</h3>
+    <p>A box asks: "Do you trust the authors of the files in this folder?"</p>
+    <p>Click <span class="btn go">Trust Folder &amp; Continue</span>. It is your own folder, so it is safe.</p>
+  </section>
+
+  <section class="step">
+    <h3><span class="num">4</span>Claude starts by itself</h3>
+    <p>Look at the bottom of the screen. Claude opens in the area called <b>Terminal</b>. Wait until you see a box with the arrow <b>&gt;</b>. That means Claude is ready.</p>
+    <div class="tip">If you do not see Claude, click inside the Terminal and type <b>claude</b>, then press Enter.</div>
+    <div class="tip">If the Terminal area is empty: click the three lines at the top left, then <b>Terminal</b>, then <b>New Terminal</b>.</div>
+  </section>
+
+  <section class="step">
+    <h3><span class="num">5</span>Tell Claude what to build</h3>
+    <p>Go to the hackathon page your team gave you. Next to the first prompt there is a <b>Copy</b> button. Click it. Then click in the Terminal, paste (Ctrl + V on Windows, Command + V on Mac) and press Enter.</p>
+    <p>Claude now works. You can watch it. When it stops and waits for you, it is finished.</p>
+  </section>
+
+  <section class="step">
+    <h3><span class="num">6</span>Add a picture (if you want)</h3>
+    <ol>
+      <li>Open the folder on your computer where the picture is.</li>
+      <li>Click the picture, hold the mouse button, and drag it onto the list of files on the left side of the browser.</li>
+      <li>Let go of the mouse button.</li>
+    </ol>
+    <div class="tip">Dragging works on a laptop or desktop. On a phone or tablet, skip this step. If dragging does not work, right-click the list of files, choose <b>Upload...</b>, and pick the picture.</div>
+    <p>Then tell Claude where to use it. Example:</p>
+    <span class="prompt">use the picture I just added as my logo at the top of the page</span>
+  </section>
+
+  <section class="step">
+    <h3><span class="num">7</span>Your work saves itself</h3>
+    <p>Every 5 minutes, your work is saved online. You do not need to do anything.</p>
+    <p>Everything in your project folder goes online. Do not put private files in it.</p>
+    <p>Look at the line under the Claude box. It says "Saved online 3 min ago" and shows the link to your page. If it says "NOT saved", ask Claude what is wrong.</p>
+    <p>To check, ask Claude:</p>
+    <span class="prompt">is my work saved online? answer yes or no</span>
+    <p>If Claude says no, copy its answer and send it to the Assistant (Part 7).</p>
+  </section>
+
+  <section class="step done">
+    <h3><span class="num">8</span>See your page</h3>
+    <p>Ask Claude for the link to your page:</p>
+    <span class="prompt">give me the link to my live page</span>
+    <p>Open the link in a new tab. Your page is online. You can send the link to anyone.</p>
+    <div class="tip">A new page can take 1 minute to appear. If you see "404", wait one minute and refresh that tab.</div>
+  </section>
+
+  <h2 class="part" id="see">Part 2. Boxes and messages you will see</h2>
+  <p>These are normal. This table tells you what to do.</p>
+  <table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td>"Do you trust the authors of the files in this folder?"</td><td>Click <b>Trust Folder &amp; Continue</b>.</td></tr>
+    <tr><td>Chrome asks to "see text and images copied to the clipboard"</td><td>Click <b>Allow</b>. This happens when you drag in a picture.</td></tr>
+    <tr><td>A box asks "Are you sure you want to paste ...?"</td><td>Click <b>Paste</b>. This happens when you drag in or paste a file.</td></tr>
+    <tr><td>A yellow warning line in the Terminal when Claude starts</td><td>Do nothing. It is not a problem.</td></tr>
+    <tr><td>Claude asks "Do you want to proceed?" or "Allow this?"</td><td>Press <b>Enter</b> to say yes.</td></tr>
+    <tr><td>A small number or letter <b>U</b> next to a file name</td><td>It means the file is not saved on GitHub yet. Do Step 7.</td></tr>
+    <tr><td>"Opening Remote..." at the bottom for a long time</td><td>Wait. Do not refresh. See Problem A below if it is more than 10 minutes.</td></tr>
+  </table>
+
+  <h2 class="part" id="problems">Part 3. Something went wrong? Find your problem</h2>
+  <p>Tap the problem that looks like yours.</p>
+
+  <details>
+    <summary>Problem A. It is loading for more than 10 minutes</summary>
+    <ol>
+      <li>Open <a href="https://github.com/codespaces">github.com/codespaces</a> in a new tab.</li>
+      <li>Find your project in the list. If it says <b>Available</b>, click its name to open it.</li>
+      <li>If it still does not open, tell the Assistant (Part 7) what you see on the screen.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Problem B. The Terminal is empty or I cannot type</summary>
+    <ol>
+      <li>Click the three lines at the top left.</li>
+      <li>Click <b>Terminal</b>, then <b>New Terminal</b>.</li>
+      <li>Click inside the new Terminal and type <b>claude</b>.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Problem C. The Terminal says "SETUP PROBLEM"</summary>
+    <p>Copy the whole line. Send it to the Assistant (Part 7). It tells you what to do next. You do not need to change anything yourself.</p>
+  </details>
+
+  <details>
+    <summary>Problem D. Claude says it cannot connect, or shows an error</summary>
+    <ol>
+      <li>Wait 1 minute. Type <b>claude</b> again.</li>
+      <li>If you see the same error, copy the last lines from the Terminal and send them to the Assistant.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Problem E. My page link shows "404"</summary>
+    <ol>
+      <li>Wait 1 minute and refresh the tab.</li>
+      <li>Still 404? In the Terminal, ask Claude:
+        <span class="prompt">my live page shows 404, please turn on my live page and fix it</span>
+      </li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Problem F. My picture does not show on my page</summary>
+    <ol>
+      <li>Check the picture is in the list of files on the left.</li>
+      <li>Ask Claude:
+        <span class="prompt">my picture does not show on the page, please fix it</span>
+      </li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Problem G. I closed the page by mistake</summary>
+    <p>Do not worry. Your codespace is still there. Open <a href="https://github.com/codespaces">github.com/codespaces</a>, click your project, and carry on. Your work is safe if you did Step 7 (save to GitHub).</p>
+  </details>
+
+  <details>
+    <summary>Problem J. It says "Codespace is stopped"</summary>
+    <p>This happens when you do not use it for about 30 minutes. Your files are safe.</p>
+    <ol>
+      <li>Click the green <b>Restart codespace</b> button. Wait 1 minute.</li>
+      <li>Claude opens by itself and remembers what you did before. Wait for the box with the arrow <b>&gt;</b>.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Problem H. Claude changed something I did not want</summary>
+    <p>Ask Claude:</p>
+    <span class="prompt">undo your last change</span>
+  </details>
+
+  <details>
+    <summary>Problem I. Nothing here matches my problem</summary>
+    <p>Take a picture of your screen (see Part 6) and send it to the Assistant. Say in one short sentence what you wanted to do.</p>
+  </details>
+
+  <h2 class="part" id="daily">Part 4. Come back later, change your page, add things</h2>
+
+  <details open>
+    <summary>Come back to your project</summary>
+    <ol>
+      <li>Open <a href="https://github.com/codespaces">github.com/codespaces</a>.</li>
+      <li>Click your project. It wakes up in about 1 minute.</li>
+      <li>Wait. Claude opens by itself and remembers your last chat.</li>
+    </ol>
+    <p>The codespace goes to sleep when you stop using it. This is normal. Your saved work stays. A codespace you do not open for 30 days is deleted, but work you saved to GitHub is still there.</p>
+  </details>
+
+  <details>
+    <summary>Change your page</summary>
+    <p>Tell Claude what you want, in your own words. Examples:</p>
+    <span class="prompt">make the title bigger and change the colour to dark blue</span>
+    <span class="prompt">add a button that says Contact me</span>
+    <span class="prompt">make the page look good on a phone</span>
+    <p>Your work saves itself every 5 minutes.</p>
+  </details>
+
+  <details>
+    <summary>Add a picture or file</summary>
+    <p>Drag it onto the list of files on the left. Click <b>Allow</b> if Chrome asks about the clipboard, and <b>Paste</b> if a box asks "Are you sure you want to paste?". If dragging does not work, right-click the list of files and choose <b>Upload...</b>. Then tell Claude what to do with it.</p>
+  </details>
+
+  <details>
+    <summary>Go back to an earlier version</summary>
+    <p>If something broke, or the page was better before, ask Claude:</p>
+    <span class="prompt">go back to how it was a few minutes ago</span>
+    <p>Nothing is lost. Claude makes a new version from the old one.</p>
+  </details>
+
+  <details>
+    <summary>Ask Claude when you do not understand</summary>
+    <p>Claude can explain things. Examples:</p>
+    <span class="prompt">explain in very simple words what you just did</span>
+    <span class="prompt">what should I do next?</span>
+  </details>
+
+  <h2 class="part" id="words">Part 5. Words explained</h2>
+  <dl>
+    <dt>GitHub</dt><dd>A website that keeps your project safe online.</dd>
+    <dt>Repository</dt><dd>Your project folder on GitHub.</dd>
+    <dt>Codespace</dt><dd>A computer in your browser. You build your project there.</dd>
+    <dt>Terminal</dt><dd>The area at the bottom where you type words to Claude.</dd>
+    <dt>Claude</dt><dd>The helper that builds your project when you tell it what you want.</dd>
+    <dt>Prompt</dt><dd>The words you give to Claude.</dd>
+    <dt>Save to GitHub</dt><dd>Send your work from the browser to your project folder online. Only then is it safe.</dd>
+    <dt>Live page</dt><dd>Your page on the internet. Anyone with the link can see it.</dd>
+  </dl>
+
+  <h2 class="part" id="links">Part 6. Links and small tips</h2>
+  <ul class="links">
+    <li><a href="https://github.com/codespaces">github.com/codespaces</a>: open or wake up your project.</li>
+    <li><a href="https://github.com/login">github.com/login</a>: sign in to GitHub.</li>
+    <li><a href="https://docs.github.com/en/codespaces">GitHub help for codespaces</a>: written by GitHub (English).</li>
+  </ul>
+  <p><b>How to take a picture of your screen to send for help:</b></p>
+  <ul>
+    <li>Windows: press the Windows key + Shift + S, then draw a box around what you want to show.</li>
+    <li>Mac: press Command + Shift + 4, then draw a box around what you want to show.</li>
+    <li>Phone: press the power button and the volume-down button together.</li>
+  </ul>
+
+  <h2 class="part" id="help">Part 7. Ask for help</h2>
+  <div class="step">
+    <p>Use the <b>AI Shift Hackathon Assistant</b>. The link is on your hackathon page.</p>
+    <ol>
+      <li>Copy the last lines from the Terminal, or take a picture of your screen.</li>
+      <li>Paste it into the Assistant.</li>
+      <li>Write one short sentence: what did you want to do?</li>
+    </ol>
+    <p>The Assistant tells you the next step.</p>
+  </div>
+
+  <footer>AI Shift Hackathon</footer>
+</main>
+</body>
+</html>
