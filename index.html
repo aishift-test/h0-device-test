@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test the setup: follow the steps and tell us what happens</title>
 <style>
-  :root { --ink:#1b2430; --soft:#5b6675; --line:#d9dee5; --bg:#f6f7f9; --accent:#1f5fbf; --ok:#17794a; --warn:#fff6dd; }
+  :root { --ink:#1b2430; --soft:#5b6675; --line:#d9dee5; --bg:#f6f7f9; --accent:#1f5fbf; --warn:#fff6dd; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:18px; }
   main { max-width: 760px; margin: 0 auto; padding: 20px 16px 80px; }
@@ -19,7 +19,7 @@
   li { margin: 6px 0; }
   a { color: var(--accent); }
   .btn { display:inline-block; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:12px 18px; font-size:1rem; text-decoration:none; cursor:pointer; }
-  .btn.small { padding:8px 12px; font-size:.9rem; }
+  .btn.sm { padding:8px 12px; font-size:.9rem; }
   .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); }
   .promptbox { display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; background:#eef3fb; border:1px solid #c9d8f0; border-radius:10px; padding:12px; }
   .promptbox code { flex:1 1 260px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.95rem; word-break: break-word; }
@@ -31,7 +31,7 @@
   .tick { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
   .tick input { width:22px; height:22px; margin-top:4px; flex:none; }
   .hint { font-size:.9rem; color:var(--soft); }
-  #report { white-space: pre-wrap; background:#0f1722; color:#e8eef7; border-radius:10px; padding:14px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.9rem; min-height:80px; }
+  #report { white-space: pre-wrap; background:#0f1722; color:#e8eef7; border-radius:10px; padding:14px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.9rem; min-height:80px; -webkit-user-select:all; user-select:all; }
   @media (max-width:520px){ .row { grid-template-columns: 1fr; } body { font-size:17px; } }
 </style>
 </head>
@@ -41,13 +41,14 @@
   <p class="lead">You help us check that the steps are clear. You are testing the steps, not yourself. If a step is confusing, that is exactly what we need to know.</p>
 
   <div class="note">
-    <strong>The goal:</strong> go from your GitHub account to a live web page, using only the written steps. It should take about 30 minutes. Please do not ask anyone for help while you do it. If you get stuck, write down where, then carry on if you can.
+    <strong>The goal:</strong> go from your GitHub account to a live web page, using only the written steps. It should take about 30 minutes. Please do not ask anyone for help while you do it. If you get stuck, write down where, then carry on if you can. Write down every doubt, even a small one.
   </div>
 
   <div class="card">
     <h2>Before you start</h2>
     <ul>
-      <li>The GitHub account and the invitation email we gave you.</li>
+      <li>Your GitHub username and password. The person who gave you this page will give them to you.</li>
+      <li>If GitHub asks for a code, it is sent to the email of that account. Ask the person who gave you this page to read it to you.</li>
       <li>Your device, charged. On an iPad, use a keyboard that is connected.</li>
       <li>The Chrome browser. If you use Safari, tell us.</li>
       <li>A clock or a phone timer to write down the time.</li>
@@ -68,50 +69,67 @@
   </div>
 
   <div class="card">
+    <h2>Record your screen</h2>
+    <p>Please record your screen from the start to the end. It helps us see what you see. You can also say your thoughts out loud, for example "I do not know what to click here". You do not need to be perfect.</p>
+    <ul>
+      <li><strong>iPad:</strong> open Settings, then Control Center, and add "Screen Recording". Then swipe down from the top right corner and tap the round record button. Tap it again to stop.</li>
+      <li><strong>Windows:</strong> press the Windows key + Alt + R to start. Press them again to stop. (If it does not work, press the Windows key + G and click the record button.)</li>
+    </ul>
+    <p class="hint">Send the recording file to the person who gave you this page. If the file is too big for a message, they will tell you where to put it. Do not worry if you forget to record: the notes below are still useful.</p>
+  </div>
+
+  <div class="card">
     <h2>The steps</h2>
     <ol>
-      <li><strong>Write down the time you start.</strong> Use the box in "Your notes" below.</li>
-      <li><strong>Open the guide</strong> and do <strong>Part 1, steps 1 to 8</strong>. <br><a class="btn" href="guide.html" target="_blank" rel="noopener">Open the guide</a></li>
-      <li>In step 5, when the guide says to copy the first prompt, use this one:
+      <li><strong>Start the recording</strong> and write down the time you start (box A below).</li>
+      <li><strong>Open the guide</strong> in a new tab and do <strong>Part 1, guide steps 1 to 8</strong>. Keep this sheet open in its own tab. <br><a class="btn" href="guide.html" target="_blank" rel="noopener" style="margin-top:6px">Open the guide</a></li>
+      <li><strong>The prompt.</strong> When the guide says (in guide step 5) to copy the prompt, come back to this tab and copy it here. Then go back to your project tab.
         <div class="promptbox" style="margin-top:8px">
           <code id="prompt">Read the files in the brief folder and build a one page landing page from them. Use the picture. Then give me the link to my live page.</code>
-          <button class="btn small" type="button" id="copy">Copy</button>
+          <button class="btn sm" type="button" id="copy">Copy</button>
         </div>
+        <p class="hint">If Copy does not work, press and hold the words above, choose Select All, then Copy.</p>
       </li>
-      <li>Skip step 6 (adding a picture) unless it is easy for you.</li>
-      <li>When your page is open in a new tab, <strong>write down the time</strong>.</li>
+      <li>Skip guide step 6 (adding a picture). The prompt already uses the picture that is in the project.</li>
+      <li>If Claude gives you the link early, still do guide step 8: open the link in a new tab. A new page can take up to 5 minutes. If you see "404" after 5 minutes, write it in your notes.</li>
+      <li>When your page is open in a new tab, <strong>write down the time</strong> (box F). Stop the recording.</li>
     </ol>
+    <p class="hint">If you see any box or message that the guide does not mention (for example a question about the clipboard), write down what it says.</p>
   </div>
 
   <div class="card">
     <h2>Optional: come back later</h2>
-    <p>This checks what happens when someone returns after a break.</p>
+    <p>This checks what happens when someone returns after a break. Do it only if you have time.</p>
     <ol>
-      <li>Close the tab with your project. Wait 10 minutes.</li>
+      <li>Close the tab with your project. Do not use the project for 35 minutes. (The computer in the browser sleeps after about 30 minutes.)</li>
       <li>Open <a href="https://github.com/codespaces" target="_blank" rel="noopener">github.com/codespaces</a> and click your project.</li>
-      <li>Write down: did Claude open by itself, and did it remember what you did?</li>
+      <li>Write down: did it say the codespace was stopped, did Claude open by itself, and did it remember what you did?</li>
     </ol>
   </div>
 
   <div class="card">
     <h2>Your notes</h2>
-    <p class="hint">Type the time as you reach each point. Write what you can. A blank is fine.</p>
-    <div class="row"><div><label for="t0">1. You started</label></div><input type="text" id="t0" placeholder="time"></div>
-    <div class="row"><div><label for="t1">2. You accepted the invitation</label></div><input type="text" id="t1" placeholder="time"></div>
-    <div class="row"><div><label for="t2">3. The list of files appeared (the computer was ready)</label></div><input type="text" id="t2" placeholder="time"></div>
-    <div class="row"><div><label for="t3">4. You saw Claude's box with the arrow &gt;</label></div><input type="text" id="t3" placeholder="time"></div>
-    <div class="row"><div><label for="t4">5. You pasted the prompt and pressed Enter</label></div><input type="text" id="t4" placeholder="time"></div>
-    <div class="row"><div><label for="t5">6. Your page was open in a new tab</label></div><input type="text" id="t5" placeholder="time"></div>
+    <p class="hint">Type the time as you reach each point. Write what you can. A blank is fine. Your notes are saved in this browser, but please send your report when you finish.</p>
+    <div class="row"><div><label for="t0">A. You started</label></div><input type="text" id="t0" placeholder="time"></div>
+    <div class="row"><div><label for="t1">B. You accepted the invitation</label></div><input type="text" id="t1" placeholder="time"></div>
+    <div class="row"><div><label for="t2">C. The list of files appeared (the computer was ready)</label></div><input type="text" id="t2" placeholder="time"></div>
+    <div class="row"><div><label for="t3">D. You saw Claude's box with the arrow &gt;</label></div><input type="text" id="t3" placeholder="time"></div>
+    <div class="row"><div><label for="t4">E. You pasted the prompt and pressed Enter</label></div><input type="text" id="t4" placeholder="time"></div>
+    <div class="row"><div><label for="t4b">E2. Claude stopped working and waited for you</label></div><input type="text" id="t4b" placeholder="time"></div>
+    <div class="row"><div><label for="t5">F. Your page was open in a new tab</label></div><input type="text" id="t5" placeholder="time"></div>
 
     <label>Did it work?</label>
     <div class="tick"><input type="checkbox" id="ok1"><span>I saw my page online.</span></div>
     <div class="tick"><input type="checkbox" id="ok2"><span>I did it without asking anyone for help.</span></div>
 
-    <label for="stuck">Where did you get stuck, or what was confusing? Say the step number and what you saw.</label>
-    <textarea id="stuck" placeholder="Example: Step 2. I could not find the green Code button."></textarea>
+    <label for="stuck">Where did you get stuck, or what was confusing? Say the guide step number and what you saw.</label>
+    <textarea id="stuck" placeholder="Example: Guide step 2. I could not find the green Code button."></textarea>
 
     <label for="words">Any word or sentence you did not understand?</label>
     <textarea id="words"></textarea>
+
+    <label for="boxes">Any box or message the guide did not mention?</label>
+    <textarea id="boxes"></textarea>
 
     <label for="back">Optional "come back later" test: what happened?</label>
     <textarea id="back"></textarea>
@@ -119,53 +137,78 @@
     <p style="margin-top:14px"><button class="btn" type="button" id="make">Make my report</button></p>
     <p class="hint">Your report appears below. Copy it and send it in a message to the person who gave you this page.</p>
     <div id="report" aria-live="polite">Your report will appear here.</div>
-    <p><button class="btn ghost small" type="button" id="copyreport">Copy my report</button></p>
+    <p><button class="btn ghost sm" type="button" id="copyreport">Copy my report</button></p>
+    <p class="hint">If Copy does not work, press and hold the report, choose Select All, then Copy.</p>
   </div>
 </main>
 
 <script>
 (function () {
-  function val(id) { var e = document.getElementById(id); return e ? (e.type === 'checkbox' ? (e.checked ? 'yes' : 'no') : e.value.trim()) : ''; }
-  function copyText(text, button, done) {
-    function fallback() {
-      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(t);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(fallback); } else { fallback(); }
-    var old = button.textContent; button.textContent = done; setTimeout(function () { button.textContent = old; }, 1800);
+  var IDS = ['device','browser','who','t0','t1','t2','t3','t4','t4b','t5','ok1','ok2','stuck','words','boxes','back'];
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var e = el(id); return e ? (e.type === 'checkbox' ? (e.checked ? 'yes' : 'no') : e.value.trim()) : ''; }
+
+  function save() {
+    try {
+      var data = {};
+      IDS.forEach(function (id) { var e = el(id); data[id] = e.type === 'checkbox' ? e.checked : e.value; });
+      localStorage.setItem('device-test-notes', JSON.stringify(data));
+    } catch (e) {}
   }
-  document.getElementById('copy').addEventListener('click', function () {
-    copyText(document.getElementById('prompt').textContent.trim(), this, 'Copied');
-  });
+  function load() {
+    try {
+      var data = JSON.parse(localStorage.getItem('device-test-notes') || '{}');
+      IDS.forEach(function (id) {
+        if (!(id in data)) { return; }
+        var e = el(id); if (e.type === 'checkbox') { e.checked = !!data[id]; } else { e.value = data[id]; }
+      });
+    } catch (e) {}
+  }
+  IDS.forEach(function (id) { el(id).addEventListener('input', save); el(id).addEventListener('change', save); });
+  load();
+
+  function flash(button, text) { var old = button.getAttribute('data-label') || button.textContent; button.setAttribute('data-label', old); button.textContent = text; setTimeout(function () { button.textContent = old; }, 2500); }
+  function fallbackCopy(text) {
+    var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.top = '0'; t.style.opacity = '0';
+    document.body.appendChild(t); t.focus(); t.select(); try { t.setSelectionRange(0, 999999); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t); return ok;
+  }
+  function copyText(text, button) {
+    function done(ok) { flash(button, ok ? 'Copied' : 'Copy did not work: press and hold the text, choose Select All, then Copy'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  }
+  el('copy').addEventListener('click', function () { copyText(el('prompt').textContent.trim(), this); });
+
   function build() {
-    var lines = [
+    return [
       'Setup test report',
       'Name: ' + val('who'),
       'Device: ' + val('device'),
       'Browser: ' + val('browser'),
       '',
       'Times:',
-      '1. Started: ' + val('t0'),
-      '2. Accepted the invitation: ' + val('t1'),
-      '3. Files list appeared: ' + val('t2'),
-      '4. Claude box with > : ' + val('t3'),
-      '5. Pasted the prompt: ' + val('t4'),
-      '6. Page open: ' + val('t5'),
+      'A. Started: ' + val('t0'),
+      'B. Accepted the invitation: ' + val('t1'),
+      'C. Files list appeared: ' + val('t2'),
+      'D. Claude box with > : ' + val('t3'),
+      'E. Pasted the prompt: ' + val('t4'),
+      'E2. Claude stopped and waited: ' + val('t4b'),
+      'F. Page open: ' + val('t5'),
       '',
       'I saw my page online: ' + val('ok1'),
       'No help needed: ' + val('ok2'),
       '',
       'Stuck or confusing: ' + val('stuck'),
       'Words not understood: ' + val('words'),
+      'Boxes or messages the guide did not mention: ' + val('boxes'),
       'Come back later: ' + val('back')
-    ];
-    return lines.join('\n');
+    ].join('\n');
   }
-  document.getElementById('make').addEventListener('click', function () { document.getElementById('report').textContent = build(); });
-  document.getElementById('copyreport').addEventListener('click', function () {
-    var text = build(); document.getElementById('report').textContent = text; copyText(text, this, 'Copied');
-  });
+  el('make').addEventListener('click', function () { el('report').textContent = build(); });
+  el('copyreport').addEventListener('click', function () { var text = build(); el('report').textContent = text; copyText(text, this); });
 })();
 </script>
 </body>
